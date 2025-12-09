@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yükselme Dönemi Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body{font-family:system-ui;background:#f4f1ea;padding:20px;margin:0;}
+  h1{text-align:center;}
+  .card{background:#fff;padding:15px;border-radius:12px;max-width:700px;margin:0 auto;
+       box-shadow:0 2px 6px rgba(0,0,0,.1);}
+  .question{font-weight:700;margin-bottom:15px;}
+  .options button{display:block;width:100%;margin-bottom:8px;padding:10px;border-radius:8px;
+                  border:1px solid #c8b9a1;background:#f8f0e3;cursor:pointer;text-align:left;}
+  .options button:hover{background:#f2e5d3;}
+  .correct{background:#b8e8b5!important;}
+  .wrong{background:#f6b2a8!important;}
+</style>
+</head>
+<body>
+
+<h1>Yükselme Dönemi Kimdir?</h1>
+
+<div class="card">
+  <div id="q" class="question"></div>
+  <div id="opt" class="options"></div>
+  <div id="status"></div>
+  <button id="nextBtn">Sonraki</button>
+</div>
+
+<script>
+const questions = [
+  {
+    q:"Ortodoks Kilisesi’ni himaye eden padişah kimdir?",
+    o:["Kanuni","Fatih Sultan Mehmet","II. Bayezid"],
+    a:1
+  },
+  {
+    q:"Halifeliği Osmanlı’ya kazandıran hükümdar kimdir?",
+    o:["Yavuz Sultan Selim","Fatih","Kanuni"],
+    a:0
+  },
+  {
+    q:"Preveze Zaferi hangi dönemde kazanılmıştır?",
+    o:["Kanuni","II. Bayezid","Yavuz"],
+    a:0
+  },
+  {
+    q:"Küçük Kıyamet denilen İstanbul depremi hangi padişah döneminde oldu?",
+    o:["II. Bayezid","Kanuni","Fatih"],
+    a:0
+  },
+];
+
+let index=0, score=0;
+
+function load(){
+  const q=questions[index];
+  document.getElementById("q").textContent=q.q;
+  const opt=document.getElementById("opt");
+  opt.innerHTML="";
+  q.o.forEach((t,i)=>{
+    const b=document.createElement("button");
+    b.textContent=t;
+    b.onclick=()=>select(i,b);
+    opt.appendChild(b);
+  });
+}
+
+function select(i,btn){
+  const q=questions[index];
+  const buttons=document.querySelectorAll("#opt button");
+  buttons.forEach(b=>b.disabled=true);
+  if(i===q.a){ score++; btn.classList.add("correct"); }
+  else{ btn.classList.add("wrong"); buttons[q.a].classList.add("correct"); }
+}
+
+document.getElementById("nextBtn").onclick=function(){
+  if(index<questions.length-1){ index++; load(); }
+  else{ finish(); }
+};
+
+function finish(){
+  const total = questions.length;
+  const pct = Math.round((score/total)*100);
+  let altin="";
+
+  if(pct>=90) altin="10 altın kazandın!";
+  else if(pct>=70) altin="6 altın kazandın!";
+  else if(pct>=50) altin="4 altın kazandın!";
+  else altin="Bu kez altın yok, tekrar dene!";
+
+  document.querySelector(".card").innerHTML=
+    `<h2>Oyun Bitti!</h2>
+     <p>Puanın: <strong>${pct}</strong></p>
+     <p>${altin}</p>`;
+}
+
+load();
+</script>
+
+</body>
+</html>
